@@ -1,4 +1,4 @@
-# EMH Power Flow Card v1.0.3 – entitätsfreie Basisvorlage
+# EMH Power Flow Card v1.0.4 – entitätsfreie Basisvorlage
 # Die Screenshots in README.md zeigen die echte Card mit simulierten Demowerten.
 # Ohne eigene Home-Assistant-Sensoren werden keine Live-Leistungen angezeigt.
 # Nach dem Hinzufügen Entitäten im grafischen Editor zuweisen.
@@ -11,18 +11,8 @@ appearance:
   transparent_background: true
   ring_width_percent: 50
 
-# Optional: EMH Smart Sync einschalten. Bei bestehenden Karten ist
-# Live-Modus ohne sync-Abschnitt weiterhin der Standard.
-sync:
-  mode: smart
-  window_ms: 5000
-  smoothing_ms: 2000
-  tolerance_w: 30
-  sensor_timeout_s: 15
-  include_individual: true
-
 animation:
-  style: dots
+  style: push
   speed: 1
   glow: 65
   max_drops: 3
@@ -45,6 +35,16 @@ display:
   energy_split: true
   fossil: true
   live: true
+  # Optional links oben: 4 Messwerte mit eigenen Namen
+  # top_left_1_name: Außentemperatur
+  # top_left_1_entity: sensor.beispiel_aussen
+  # top_left_2_name: Puffertemperatur
+  # top_left_2_entity: sensor.beispiel_puffer
+  # top_left_3_name: PV heute
+  # top_left_3_entity: sensor.beispiel_pv_heute
+  # top_left_4_name: CO₂
+  # top_left_4_entity: sensor.beispiel_co2
+  # top_left_4_unit: ppm
   info_button: true
 
 # Nur Kachelnamen und Icons, keine Sensoren:

@@ -1,14 +1,29 @@
 # Changelog
 
-## [1.0.3] – EMH Smart Sync und größere Individual-Symbole
+## [1.0.4] – Vier Status-Badges und Einheitenanzeige stabilisiert
 
-- Optionaler Smart-Sync-Modus: 5 Sekunden zeitliches Synchronisierungsfenster, 2 Sekunden Leistungswertglättung, 30 W Bilanz-Toleranz und 15 Sekunden Sensor-Timeout.
-- Alle aktiven Haupt-Leistungsquellen werden aus einem gemeinsamen, zeitlich konsistenten Datensatz angezeigt; kurze asynchrone Updates werden zurückgehalten.
-- Bis zu sechs Individual-Leistungen werden unabhängig geglättet; fehlende Individual-Sensoren blockieren die Hauptbilanz nicht.
-- Bilanzwarnung bei unabhängig konfiguriertem Hausverbrauchssensor; keine künstliche Bilanzkorrektur.
-- Individual-Symbole um 10 % vergrößert auf Desktop und Mobilgeräten.
-- Bisheriger Live-Modus unverändert und standardmäßig aktiv, wenn `sync` nicht gesetzt ist.
+- Der zuletzt korrigierte Stand mit **vier frei konfigurierbaren Infoanzeigen links oben** ist als eigenständige Release-Version veröffentlicht.
+- Info-Badges verwenden dieselbe Höhe und Schriftgröße wie LIVE, mit normaler Beschriftung, **fettem Messwert** und definierter Containerbreite auf Desktop und Mobilgeräten.
+- Korrigierte Einheitenanzeige der Individual-Zusatzwerte (`secondary_mode: entity` und numerischer `secondary_mode: state`), sowohl automatisch als auch mit manueller Einheit.
+- Die **Push-Animation**, automatisches Ein-/Ausblenden der Hauptzweige und die bisherige mobile Anordnung bleiben erhalten.
+- **Keine Smart-Sync-Engine.** Keine neue Sensorzuordnung notwendig; Dateiname und Custom-Card-Typ bleiben unverändert.
+- Interne Versionskennung und HACS-/GitHub-Dokumentation auf `1.0.4` aktualisiert.
 
+## [1.0.3] – Push-Animation, korrigierte Individual-Einheiten und vier linke Infozeilen
+
+- **Darstellungsfix für vier Infozeilen:** dieselbe Badge-Höhe, Schriftgröße und Form wie LIVE; bessere Abstände zwischen Bezeichnung und fettem Messwert.
+
+
+- **Basierend auf v1.0.2 ohne Smart Sync.** Keine Synchronisierung oder Glättung enthalten.
+- Neue Animationsart **Push**: eingehende Quellkometen nach HOME, anschließend gleichzeitige ausgehende Kometen zu Netz (Einspeisung) und Batterie (Ladung); Größen proportional zum Anteil in jeder Flussphase. Bei 100 % doppelte Standard-Kometgröße, bei 50/50 je Standardgröße.
+- Individual-Zusatzsensoren: fehlerhafte Unterdrückung unterhalb der Leistungsschwelle korrigiert, wenn `secondary_show_above_enabled: false`; automatische/manuelle Einheitenanzeige und Dezimaldarstellung verbessert.
+- Vier frei konfigurierbare Messwertzeilen links oben (`display.top_left_1_*` bis `display.top_left_4_*`) mit Name, Entität und optionaler Einheit; unabhängig von LIVE rechts oben.
+- Aktualisierte Anleitung und Offline-Demo; bewährte Autovisibilität und Hausbilanz aus v1.0.2 beibehalten.
+
+- Linke Informationsanzeigen jetzt in **LIVE-Pillenoptik** mit **fetten Werten** und gleicher Schriftgröße wie LIVE. Alle vier Zeilen besitzen einzeln Name, Entität und optionale Einheit.
+- Für Individual-Zusatzzeilen werden automatische bzw. manuelle Einheiten sowohl bei `secondary_mode: entity` als auch bei numerischen `secondary_mode: state` unterstützt.
+- Textzustände bleiben unverändert, längere Zusatzwerte dürfen auf schmalen Kacheln umbrechen.
+- **Keine Smart-Sync-Engine.**
 
 ## [1.0.2] – Vollständige automatische Zweigerkennung
 
