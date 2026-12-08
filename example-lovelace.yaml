@@ -35,11 +35,16 @@ display:
   energy_split: true
   fossil: true
   live: true
-  # Optional links oben: 2 Messwerte mit eigenen Namen
+  # Optional links oben: 4 Messwerte mit eigenen Namen
   # top_left_1_name: Außentemperatur
   # top_left_1_entity: sensor.beispiel_aussen
   # top_left_2_name: Puffertemperatur
   # top_left_2_entity: sensor.beispiel_puffer
+  # top_left_3_name: PV heute
+  # top_left_3_entity: sensor.beispiel_pv_heute
+  # top_left_4_name: CO₂
+  # top_left_4_entity: sensor.beispiel_co2
+  # top_left_4_unit: ppm
   info_button: true
 
 # Nur Kachelnamen und Icons, keine Sensoren:

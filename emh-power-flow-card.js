@@ -178,7 +178,7 @@
     .head{padding:18px 20px 4px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
     .heading{display:flex;align-items:center;gap:11px}.emh-mark{height:38px;width:38px;border-radius:11px;background:linear-gradient(130deg,#07d4ca,#1478e2);display:grid;place-items:center;font-weight:800;color:white;font-size:14px}
     .head-actions{display:flex;gap:9px;align-items:center;margin-left:auto}.help-button{display:grid;place-items:center;width:31px;height:31px;border:1px solid var(--emh-border);border-radius:50%;background:var(--emh-panel);box-shadow:0 2px 7px rgba(0,0,0,.10);font-weight:800;font-size:16px;color:var(--emh-text);cursor:pointer}.help-button:hover,.help-button:focus-visible{border-color:#18cef2;outline:2px solid transparent;box-shadow:0 0 0 2px rgba(24,206,242,.22)}.heading h3{font-weight:750;font-size:19px;margin:0 0 3px;line-height:1.1}.heading p{margin:0;font-size:10px;letter-spacing:.8px;color:var(--emh-muted)}.status{font-size:11px;border:1px solid var(--emh-border);padding:7px 12px;border-radius:99px;display:flex;align-items:center;gap:7px;color:var(--emh-muted)}.status i{width:7px;height:7px;background:#24da84;display:inline-block;border-radius:50%;box-shadow:0 0 8px #24da84}
-    .head-actions.floating{position:absolute;top:9px;right:11px;z-index:12;margin-left:0;gap:7px} .top-left-status{position:absolute;top:9px;left:11px;z-index:11;display:flex;flex-direction:column;align-items:flex-start;gap:3px;max-width:calc(100% - 138px);pointer-events:none}.top-left-line{max-width:100%;font-size:10.5px;line-height:1.35;color:var(--emh-text);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--emh-panel) 68%,transparent);border:1px solid var(--emh-border);border-radius:7px;padding:2px 6px} .diagram-wrap{padding:0 10px}.energy-diagram{width:100%;display:block;height:auto;overflow:visible}.energy-diagram.mobile{display:none}
+    .head-actions.floating{position:absolute;top:9px;right:11px;z-index:12;margin-left:0;gap:7px} .top-left-status{position:absolute;top:9px;left:11px;z-index:11;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:max-content;max-width:min(320px,42vw);pointer-events:none}.top-left-line{display:flex;align-items:center;gap:6px;max-width:100%;min-width:0;font-size:11px;line-height:1.25;color:var(--emh-muted);text-align:left;overflow:hidden;font-variant-numeric:tabular-nums;background:transparent;border:1px solid var(--emh-border);border-radius:99px;padding:7px 12px}.top-left-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-left-value{flex-shrink:0;white-space:nowrap;color:var(--emh-text);font-weight:800;font-size:inherit}.diagram-wrap{padding:0 10px}.energy-diagram{width:100%;display:block;height:auto;overflow:visible}.energy-diagram.mobile{display:none}
     /* Leitungen bleiben neutral grau; ausschließlich bewegte Punkte/Striche sind farbig. */
     .line-track{stroke:var(--emh-track);stroke-width:3.5;stroke-linecap:round;opacity:.70;fill:none}
     .line-active{display:none}
@@ -195,12 +195,13 @@
     .device[data-active="true"] .device-secondary:not(:empty){text-shadow:0 0 5px color-mix(in srgb,var(--device-active-color,#50d584) 33%,transparent)}
     .help-panel .help-description{white-space:pre-wrap;overflow-wrap:anywhere}
     .help-panel{position:absolute;z-index:20;right:13px;top:47px;width:min(350px,calc(100% - 26px));max-height:min(430px,75vh);overflow-y:auto;background:var(--emh-panel);border:1px solid var(--emh-border);box-shadow:0 14px 32px rgba(0,0,0,.33);border-radius:14px;padding:17px 16px;color:var(--emh-text);font-size:12px;line-height:1.55}.help-panel[hidden]{display:none}.help-title{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:0 0 7px;font-size:15px;font-weight:750}.help-panel p{margin:7px 0}.help-panel ul{padding-left:20px;margin:8px 0}.help-close{border:1px solid var(--emh-border);background:transparent;border-radius:8px;padding:3px 8px;color:inherit;cursor:pointer;font-size:17px}.foot{border-top:1px solid var(--emh-border);margin:0 18px;padding:10px 0 13px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;color:var(--emh-muted);font-size:10.5px}.foot strong{color:var(--emh-text)}
+    @media(max-width:345px){.top-left-status{max-width:calc(50vw - 48px)}.top-left-line{padding:5px 6px;gap:3px}}
     .flow-atom{pointer-events:none}.flow-atom .atom-inner{fill:var(--route-color);stroke:none}.flow-atom .atom-glow{fill:var(--route-color);opacity:.25;filter:blur(3px)}
     /* Desktop: Reserve enough vertical room for icon, name, value AND state line.
        A flex column keeps secondary labels and their badges inside the tile. */
     @media(min-width:751px){.device{display:flex;flex-direction:column;align-items:center;min-height:116px;padding-bottom:13px}.device-secondary{display:block;flex-shrink:0;line-height:1.4;margin-top:5px}}
     /* Mobile: move the whole SVG and following tiles exactly 30px downward. */
-    @media(max-width:750px){ha-card{display:block}.head{padding:12px 11px 0}.heading h3{font-size:15px}.heading p{font-size:8px}.emh-mark{height:32px;width:32px;font-size:12px}.status{font-size:10px;padding:5px 9px}.top-left-status{max-width:calc(100% - 125px);top:9px;left:8px;gap:2px}.top-left-line{font-size:9px;padding:2px 4px}.diagram-wrap{padding:30px 2px 0}.energy-diagram.desktop{display:none}.energy-diagram.mobile{display:block}.mobile .core-label{font-size:17px}.mobile .battery-soc-label{font-size:18px}.mobile .core-value{font-size:21px}.mobile .core-sub{font-size:12px}.mobile .core-house .core-value{font-size:25px}.individuals{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 7px 8px}.device{border-radius:10px;padding:6px 3px 6px}.device-icon{height:18px}.device-icon svg{height:18px;width:18px}.device-icon ha-icon{--mdc-icon-size:18px}.device-name{font-size:9.5px;margin-top:3px;max-width:100%}.device-value{font-size:18px;margin-top:3px;letter-spacing:-.3px}.device-secondary{font-size:8.5px;margin-top:2px}.foot{margin:0 10px;padding:7px 0 10px;font-size:9px}}
+    @media(max-width:750px){ha-card{display:block}.head{padding:12px 11px 0}.heading h3{font-size:15px}.heading p{font-size:8px}.emh-mark{height:32px;width:32px;font-size:12px}.status{font-size:10px;padding:5px 9px}.top-left-status{max-width:calc(50vw - 54px);top:9px;left:8px;gap:3px}.top-left-line{font-size:10px;padding:5px 9px;gap:4px;min-height:26px}.diagram-wrap{padding:30px 2px 0}.energy-diagram.desktop{display:none}.energy-diagram.mobile{display:block}.mobile .core-label{font-size:17px}.mobile .battery-soc-label{font-size:18px}.mobile .core-value{font-size:21px}.mobile .core-sub{font-size:12px}.mobile .core-house .core-value{font-size:25px}.individuals{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 7px 8px}.device{border-radius:10px;padding:6px 3px 6px}.device-icon{height:18px}.device-icon svg{height:18px;width:18px}.device-icon ha-icon{--mdc-icon-size:18px}.device-name{font-size:9.5px;margin-top:3px;max-width:100%}.device-value{font-size:18px;margin-top:3px;letter-spacing:-.3px}.device-secondary{font-size:8.5px;margin-top:2px}.foot{margin:0 10px;padding:7px 0 10px;font-size:9px}}
     /* Mobile: With 1–3 visible individual tiles, place them in grid row 2,
        exactly where items 4–6 would be when both rows are present.
        A pseudo grid item occupies row 1; equally sized auto rows keep the
@@ -244,7 +245,7 @@
       this.shadowRoot.addEventListener('keydown',this._key);
       this._visibility=()=>{this._lastFrame=0;this._lastPaint=0;if(document.hidden)this._stop();else this._start();};
     }
-    static getStubConfig(){return {type:`custom:${CARD}`,theme:'auto',entities:clone(ENTITY_DEFAULTS),individual:clone(IND_DEFAULT),animation:{style:'dots',speed:1,glow:65,max_drops:3,mobile_power_save:true,mobile_fps:25,mobile_max_particles:2},appearance:{ring_width_percent:50,transparent_background:true},display:{header:false,live:true,info_button:true,footer:true,energy_split:true,fossil:true,top_left_1_name:'',top_left_1_entity:'',top_left_2_name:'',top_left_2_entity:''}};}
+    static getStubConfig(){return {type:`custom:${CARD}`,theme:'auto',entities:clone(ENTITY_DEFAULTS),individual:clone(IND_DEFAULT),animation:{style:'dots',speed:1,glow:65,max_drops:3,mobile_power_save:true,mobile_fps:25,mobile_max_particles:2},appearance:{ring_width_percent:50,transparent_background:true},display:{header:false,live:true,info_button:true,footer:true,energy_split:true,fossil:true,top_left_1_name:'',top_left_1_entity:'',top_left_2_name:'',top_left_2_entity:'',top_left_3_name:'',top_left_3_entity:'',top_left_4_name:'',top_left_4_entity:''}};}
     static getConfigElement(){return document.createElement(EDITOR);}
     _getActiveNodes(){
       const e=this._entities, nodes=this._nodes;
@@ -305,7 +306,7 @@
       this._tileResizeObserver=null;
       const theme=cfg.theme||'auto';
       this.shadowRoot.innerHTML=`<style>${STYLE}</style><ha-card data-theme="${theme==='light'?'light':'dark'}" data-transparent="${cfg.appearance?.transparent_background!==false}">
-        ${(hasEntity(dis.top_left_1_entity)||hasEntity(dis.top_left_2_entity))?`<div class="top-left-status" aria-label="Individuelle Messwerte">${[1,2].filter(i=>hasEntity(dis[`top_left_${i}_entity`])).map(i=>`<div class="top-left-line" data-top-left="${i}" title="">–</div>`).join('')}</div>`:''}
+        ${[1,2,3,4].some(i=>hasEntity(dis[`top_left_${i}_entity`]))?`<div class="top-left-status" aria-label="Individuelle Messwerte">${[1,2,3,4].filter(i=>hasEntity(dis[`top_left_${i}_entity`])).map(i=>`<div class="top-left-line" data-top-left="${i}" title=""><span class="top-left-name" data-top-left-name="${i}"></span><strong class="top-left-value" data-top-left-value="${i}">–</strong></div>`).join('')}</div>`:''}
         ${(dis.live!==false||dis.info_button!==false)?`<div class="head-actions floating">${dis.live===false?'':`<div class="status"><i></i><span data-status>LIVE</span></div>`}${dis.info_button===false?'':`<button type="button" class="help-button" data-help-toggle aria-label="Informationen zur EMH Power Flow Card" aria-controls="emh-help-panel" aria-expanded="false">?</button>`}</div>`:''}
         ${dis.info_button===false?'':`<section class="help-panel" id="emh-help-panel" role="dialog" aria-label="Hilfe zur EMH Power Flow Card" hidden><div class="help-title"><span>${esc(cfg.info?.title||'EMH Energiefluss – Erklärung')}</span><button class="help-close" type="button" data-help-close aria-label="Hilfe schließen">×</button></div><p class="help-description">${esc(cfg.info?.description||'Diese Karte zeigt die aktuellen Leistungsflüsse zwischen Photovoltaik, Netz, Batteriespeicher und Haus.')}</p>${cfg.info?.show_default_guide===false?'':`<ul><li><strong>PV (Gelb):</strong> Leistungserzeugung; der Füllring bezieht sich auf das eingestellte 100-%-Maximum.</li><li><strong>Netz (Blau):</strong> Bezug oder Einspeisung; der Ring wird an der konfigurierten Warnschwelle rot.</li><li><strong>Batterie (konfigurierte Ringfarbe):</strong> SOC-Ring oder richtungsabhängiger Leistungsring (Laden / Entladen).</li><li><strong>Haus:</strong> PV + Netzbezug + Batterieentladung − Netzeinspeisung − Batterieladung − ausgewählte Individual-Verbraucher. Gelb/Blau/Grün sind geschätzte Herkunftsanteile.</li><li><strong>Animation:</strong> Lichtpunkte, Kometen, Impulse, Striche oder Push-Kometen laufen mit eingestellter Geschwindigkeit und stoppen unter der Nulltoleranz.</li><li><strong>Individual:</strong> Bis zu sechs Verbraucher/Erzeuger in drei Spalten mit frei wählbarer Zusatzzeile.</li></ul><p>Die Hausring-Anteile sind ohne direkte Herkunftsmessung eine Näherung. Nulltoleranzwerte betreffen nur die Anzeige; die Hausbilanz verwendet Rohmessungen. Individual-Abzüge nicht doppelt zählen. Die Netz-Warnung begrenzt keine Leistung.</p>`}</section>`}
         ${this._active.home?`<div class="diagram-wrap">${svgMarkup('desktop',this._nodes,this._active)}${svgMarkup('mobile',this._nodes,this._active)}</div>`:''}
@@ -488,19 +489,19 @@
       }
       return '';
     }
-    _topLeftText(i){
+    _topLeftData(i){
       const dis=this._config.display||{};
       const ref=dis[`top_left_${i}_entity`];
-      if(!hasEntity(ref))return '';
+      if(!hasEntity(ref))return null;
       const st=this._hass?.states?.[typeof ref==='string'?ref:ref.entity];
       const name=str(dis[`top_left_${i}_name`]).trim()||str(st?.attributes?.friendly_name).trim()||`Info ${i}`;
-      if(!st||['unknown','unavailable','none','null',''].includes(str(st.state).toLowerCase()))return `${name}: –`;
+      if(!st||['unknown','unavailable','none','null',''].includes(str(st.state).toLowerCase()))return {name,value:'–'};
       const num=Number(st.state);
       const measuredUnit=str(st.attributes?.unit_of_measurement).trim();
       const override=str(dis[`top_left_${i}_unit`]).trim();
       const unit=override&&override.toLowerCase()!=='auto'?override:measuredUnit;
       const value=Number.isFinite(num)?fmt(num,Number.isInteger(num)?0:Math.min(2,(str(st.state).split('.')[1]||'').length)):str(st.state);
-      return `${name}: ${value}${unit?' '+unit:''}`;
+      return {name,value:`${value}${unit?' '+unit:''}`};
     }
     _coreSecondary(id, standardText){
       const cfg=this._nodes[id]||{};
@@ -513,7 +514,13 @@
     _update(){
       if(!this._rendered||!this._hass)return;
       const theme=this._config.theme||'auto';
-      for(const i of [1,2]){const value=this._topLeftText(i);this._put(`[data-top-left="${i}"]`,value);const el=this.shadowRoot.querySelector(`[data-top-left="${i}"]`);if(el)el.title=value;}
+      for(const i of [1,2,3,4]){
+        const data=this._topLeftData(i);if(!data)continue;
+        this._put(`[data-top-left-name="${i}"]`,data.name);
+        this._put(`[data-top-left-value="${i}"]`,data.value);
+        const el=this.shadowRoot.querySelector(`[data-top-left="${i}"]`);
+        if(el)el.title=`${data.name}: ${data.value}`;
+      }
       const dark=theme==='dark'||(theme==='auto'&&(this._hass.themes?.darkMode??window.matchMedia('(prefers-color-scheme: dark)').matches));
       this.shadowRoot.querySelector('ha-card').dataset.theme=dark?'dark':'light';
       const powerKeys=new Set(['pv','grid_import','grid_export','battery_charge','battery_discharge','home']);
@@ -987,13 +994,12 @@
         <details data-section="rings"><summary>Ringe, Farben und Lastspitzenwarnung</summary><div class="in">${nodeFields}</div></details>
         <details data-section="individual" open><summary>Individual-Kacheln (${individuals.length}/6)</summary><div class="in"><p class="note">Drei pro Reihe. Optional einzelne Verbraucher vom Hausbilanzwert abziehen – nur wenn deren Messung nicht schon anderweitig abgezogen wurde. Die alte Einstellung „in Hausverbrauch summieren“ wird nicht als Abzug interpretiert.</p>${individualFields}<button class="add" data-act="add" ${individuals.length>=6?'disabled':''}>+ Individual hinzufügen</button></div></details>
         <details data-section="display"><summary>Sichtbarkeit</summary><div class="in fields">
-          <p class="note" style="grid-column:1/-1">Zwei frei konfigurierbare Messwert-Zeilen links oben, unabhängig von LIVE rechts oben. Ohne ausgewählte Entität wird die jeweilige Zeile ausgeblendet.</p>
-          ${this._field('Links oben – Zeile 1: Name','display.top_left_1_name',c.display?.top_left_1_name||'')}
-          ${this._field('Links oben – Zeile 1: Entität','display.top_left_1_entity',c.display?.top_left_1_entity||'',{entity:true,wide:true})}
-          ${this._field('Links oben – Zeile 1: Einheit (leer = automatisch)','display.top_left_1_unit',c.display?.top_left_1_unit||'')}
-          ${this._field('Links oben – Zeile 2: Name','display.top_left_2_name',c.display?.top_left_2_name||'')}
-          ${this._field('Links oben – Zeile 2: Entität','display.top_left_2_entity',c.display?.top_left_2_entity||'',{entity:true,wide:true})}
-          ${this._field('Links oben – Zeile 2: Einheit (leer = automatisch)','display.top_left_2_unit',c.display?.top_left_2_unit||'')}
+          <p class="note" style="grid-column:1/-1">Vier frei konfigurierbare Messwert-Zeilen links oben, im LIVE-Stil mit fett hervorgehobenen Werten. Name, Entität und Einheit sind je Zeile unabhängig einstellbar. Ohne ausgewählte Entität wird die Zeile ausgeblendet.</p>
+          ${[1,2,3,4].map(i=>`
+            ${this._field(`Links oben – Zeile ${i}: Name`,`display.top_left_${i}_name`,c.display?.[`top_left_${i}_name`]||'')}
+            ${this._field(`Links oben – Zeile ${i}: Entität`,`display.top_left_${i}_entity`,c.display?.[`top_left_${i}_entity`]||'',{entity:true,wide:true})}
+            ${this._field(`Links oben – Zeile ${i}: Einheit (leer = automatisch)`,`display.top_left_${i}_unit`,c.display?.[`top_left_${i}_unit`]||'')}
+          `).join('')}
           ${this._field('Live-Anzeige (unabhängig vom Titel)','display.live',c.display?.live!==false,{check:true})}
           ${this._field('Info-Button (?)','display.info_button',c.display?.info_button!==false,{check:true})}
           ${this._field('Fußzeile insgesamt','display.footer',c.display?.footer!==false,{check:true})}

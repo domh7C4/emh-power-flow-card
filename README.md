@@ -26,7 +26,7 @@ Die folgenden Bilder wurden **direkt aus dem originalen JavaScript der EMH Power
 
 ![EMH Power Flow: Push-Modus mit PV 3.200 W, Netz-Einspeisung 600 W und Batterieladung 600 W](assets/real-push-demo-desktop.png)
 
-![EMH Power Flow: Push-Modus auf Mobilgeräten mit zwei Statuszeilen links oben](assets/real-push-demo-mobile.png)
+![EMH Power Flow: Push-Modus auf Mobilgeräten mit vier Statuszeilen links oben](assets/real-push-demo-mobile.png)
 
 **Demobilanz:** PV 3.200 W → HOME 2.000 W, Netz-Einspeisung 600 W, Batterieladung 600 W. Die zwei ausgehenden Kometen werden gleichzeitig mit je **50 %** Anteil der ausgehenden Leistung dargestellt. Die Bilder zeigen eine Momentaufnahme der Animation; alle Werte sind fiktiv.
 
@@ -57,6 +57,12 @@ Die folgenden Bilder wurden **direkt aus dem originalen JavaScript der EMH Power
 
 **[Interaktive Offline-Demo](demo.html):** `demo.html` gemeinsam mit `emh-power-flow-card.js` herunterladen bzw. aus dem Repository-ZIP entpacken und im Browser öffnen. Du kannst zwischen dem Push-Szenario, sechs, drei oder vier Individual-Kacheln, einzelnen Energiequellen und einer komplett leeren Konfiguration umschalten. Es ist kein Home-Assistant-Zugang erforderlich.
 
+### Vier Statuszeilen links oben (Live-Ansicht)
+
+Die frei wählbaren Home-Assistant-Entitäten werden links oben als kompakte Status-Pills angezeigt. Der jeweilige **Wert wird fett** dargestellt und verwendet dieselbe Schriftgröße wie **LIVE**. Alle vier Zeilen können einzeln konfiguriert werden.
+
+![Vier Info-Zeilen mit echten Card-Screenshots – Mobil](assets/mobile-four-status.png)
+
 ## Funktionen im Überblick
 
 - **Vier Haupt-Kacheln:** PV oben, Netz links, Batteriespeicher rechts, Haus in der Mitte. Runde Kacheln mit konfigurierbaren Außenringen und Statuszeilen. Nicht konfigurierte Energiezweige werden automatisch ausgeblendet; ein manueller Schalter „Knoten deaktivieren“ ist nicht notwendig.
@@ -67,7 +73,7 @@ Die folgenden Bilder wurden **direkt aus dem originalen JavaScript der EMH Power
 - **Auslastungsringe:** Ringwert und Höchstwert wahlweise fest oder über Entitäten, Auswahl zwischen Leistungs- und SOC-Ring für den Speicher sowie einstellbare Ringbreite.
 - **Animierter Energiefluss:** Lichtpunkte, Kometen, Impulse, fließende Striche oder **Push** mit energieanteiligen Kometen; Richtungsanzeige für Netz und Batterie. Geschwindigkeit unabhängig von der aktuellen Leistung.
 - **Bis zu sechs Individual-Kacheln:** Drei pro Reihe; mobil erscheinen 1–3 Kacheln in der unteren Rasterzeile, ab 4 Kacheln in zwei Zeilen; je Kachel Haupt-Entität, Bezeichnung, Symbol, Zusatzzeile, Einheit, Schwellwerte, Aktiv-Hervorhebung, Multiplikator, Erzeuger-Modus und Navigation.
-- **Status und Informationen:** Zwei unabhängige Messwertzeilen mit frei wählbarem Namen und Entität links oben; LIVE-/Teilstatus und Hilfe rechts oben. Unter der Grafik optionale Fußzeile mit Energieanteilen und dem fossilen Stromanteil.
+- **Status und Informationen:** Vier unabhängige Messwertzeilen mit frei wählbarem Namen und Entität links oben; LIVE-/Teilstatus und Hilfe rechts oben. Unter der Grafik optionale Fußzeile mit Energieanteilen und dem fossilen Stromanteil.
 - **Grafischer Konfigurationseditor:** Entitätsauswahl, Auswahlfelder, native Farbwähler mit HEX-Eingabe und erweiterbare Bereiche für alle wesentlichen Optionen.
 - **Darstellung:** Automatische, helle oder dunkle Farbgebung; transparenter Kartenhintergrund; platzsparende Mobilansicht mit 30 px zusätzlichem oberen Abstand für die Energieflussgrafik; Animation mit optionalem Energiesparmodus.
 - **Navigation:** Lovelace-Pfade, Hash-Links (z. B. Popups) und externe HTTP(S)-Adressen.
@@ -156,11 +162,15 @@ display:
   fossil: true
   live: true
   info_button: true
-  # Optional: zwei eigene Entitätszeilen links oben
+  # Optional: vier eigene Entitätszeilen links oben
   # top_left_1_name: Außentemperatur
   # top_left_1_entity: sensor.beispiel_aussen
   # top_left_2_name: Batterie-Temperatur
   # top_left_2_entity: sensor.beispiel_bat_temp
+  # top_left_3_name: PV heute
+  # top_left_3_entity: sensor.beispiel_pv_heute
+  # top_left_4_name: CO₂
+  # top_left_4_entity: sensor.beispiel_co2
 ```
 
 Die Haupt-Kacheln **PV, NETZ, BATTERIE und HOME** erscheinen automatisch, sobald passende Entitäten ausgewählt sind. Wenn ein Zweig keinerlei zugehörige Entität hat, werden Kachel, Verbindung und Animation ausgeblendet. Der HOME-Knoten erscheint, sobald mindestens eine Quelle oder ein direkter Haussensor konfiguriert ist. Für die Individual-Kacheln erfolgt die Zuordnung jeweils über **Haupt-Entität**. Alle nicht angegebenen Konfigurationsfelder verwenden die Standardwerte der Card.
@@ -360,7 +370,7 @@ individual:
 | `secondary_text` | Fester Zusatztext; auch Rückfalltext bei bestimmten Modi |
 | `secondary_entity` | Entität für Zusatzwert oder Zustand |
 | `secondary_label` | Beschriftung des Zusatzwerts |
-| `secondary_unit` | Einheit im Modus `secondary_mode: entity`; leer = Sensor-Einheit automatisch verwenden, Eintrag = Einheitstext überschreiben (ohne Umrechnung) |
+| `secondary_unit` | Einheit eines numerischen Zusatzwerts in `secondary_mode: entity` **und** `secondary_mode: state`. Leer = automatisch aus `unit_of_measurement`; eingetragener Text überschreibt die Einheit (keine Messwertumrechnung) |
 | `secondary_decimals` | Dezimalstellen eines numerischen Zusatzwerts (0 bis 3) |
 | `secondary_show_above_enabled` | Zusatzzeile erst oberhalb des Leistungsschwellwerts anzeigen |
 | `secondary_threshold_w` | Leistungsschwelle in Watt; auch Basis für Aktiv-Hervorhebung |
@@ -425,6 +435,8 @@ Der Energiesparmodus begrenzt Mobil-Bildrate und Partikelzahl, reduziert aufwend
 | `display.top_left_1_entity` | Frei wählbare Entität für Zeile 1; ohne Auswahl ausgeblendet |
 | `display.top_left_1_unit` | Optionale Anzeigeeinheit für Zeile 1, leer = Einheit der Entität |
 | `display.top_left_2_name` / `display.top_left_2_entity` / `display.top_left_2_unit` | Entsprechende Einstellungen für Zeile 2 |
+| `display.top_left_3_name` / `display.top_left_3_entity` / `display.top_left_3_unit` | Name, Entität und optionale Einheit für Zeile 3 |
+| `display.top_left_4_name` / `display.top_left_4_entity` / `display.top_left_4_unit` | Name, Entität und optionale Einheit für Zeile 4 |
 | `display.live` | LIVE-/Teilweise-Status rechts oben anzeigen |
 | `display.fossil` | Fossilen Stromanteil in der Fußzeile anzeigen, sofern ein Sensor vorhanden ist |
 | `display.info_button` | Hilfe-Button `?` anzeigen |
@@ -432,7 +444,7 @@ Der Energiesparmodus begrenzt Mobil-Bildrate und Partikelzahl, reduziert aufwend
 | `info.description` | Eigener mehrzeiliger Hilfetext |
 | `info.show_default_guide` | Standarderklärung der Symbole, Ringe und Farben ein-/ausblenden |
 
-Die Card besitzt keinen Titelbereich. Zwei frei konfigurierbare Werte erscheinen links oben, unabhängig von LIVE rechts oben. Beispiele:
+Die Card besitzt keinen Titelbereich. Bis zu vier frei konfigurierbare Werte erscheinen links oben als abgerundete Statusanzeigen – in derselben Schriftgröße wie LIVE rechts oben. Die Entitätswerte werden fett dargestellt, die Namen normal. Beispiele:
 
 ```yaml
 display:
@@ -441,6 +453,11 @@ display:
   top_left_2_name: Heizleistung
   top_left_2_entity: sensor.beispiel_heizleistung
   top_left_2_unit: W
+  top_left_3_name: PV heute
+  top_left_3_entity: sensor.beispiel_pv_heute
+  top_left_4_name: CO₂
+  top_left_4_entity: sensor.beispiel_co2
+  top_left_4_unit: ppm
   live: true
 ```
 
@@ -481,3 +498,22 @@ Eine Spende ist **keine Voraussetzung** für die Verwendung. Der Spendenlink mus
 Die Installationsschritte für dein öffentliches Repository, den direkten Marketplace-Badge und den GitHub-Release-Workflow findest du in [PUBLISHING.md](PUBLISHING.md).
 
 **EMH** · Home Assistant · Photovoltaik · Energiemonitoring
+
+
+### Einheit der Individual-Zusatzzeile
+
+Bei numerischen Sensorwerten wird die Einheit sowohl im Modus `entity` als auch im Modus `state` eingeblendet. Ohne Eintrag wird das Sensorattribut `unit_of_measurement` verwendet. Bei Sensoren ohne Einheit kann `secondary_unit` manuell gesetzt werden:
+
+```yaml
+individual:
+  - id: wohnung
+    name: Obergeschoss
+    secondary_mode: state  # alternativ: entity
+    secondary_entity: sensor.beispiel_temperatur
+    secondary_label: Temperatur
+    secondary_unit: "°C"
+```
+
+Die Zusatzzeile wird beispielsweise als `Temperatur · 23,95 °C` angezeigt. Ohne konfigurierten Haupt-Leistungssensor steht der Hauptwert weiterhin auf `–`; die Zusatzzeile funktioniert unabhängig davon. Nichtnumerische Zustände (`on`, `off` usw.) werden weiterhin als Text behandelt.
+
+**Hinweis:** Wenn `secondary_unit` leer ist und der Home-Assistant-Sensor selbst kein `unit_of_measurement` liefert, kann die Einheit nicht automatisch ermittelt werden. In diesem Fall `secondary_unit` explizit setzen.
