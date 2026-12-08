@@ -1,14 +1,12 @@
 # Changelog
 
-## [1.0.3] – EMH Smart Sync und größere Individual-Symbole
+## [1.0.3] – Push-Animation, Zusatzwert-Einheiten und linke Statuszeilen
 
-- Optionaler Smart-Sync-Modus: 5 Sekunden zeitliches Synchronisierungsfenster, 2 Sekunden Leistungswertglättung, 30 W Bilanz-Toleranz und 15 Sekunden Sensor-Timeout.
-- Alle aktiven Haupt-Leistungsquellen werden aus einem gemeinsamen, zeitlich konsistenten Datensatz angezeigt; kurze asynchrone Updates werden zurückgehalten.
-- Bis zu sechs Individual-Leistungen werden unabhängig geglättet; fehlende Individual-Sensoren blockieren die Hauptbilanz nicht.
-- Bilanzwarnung bei unabhängig konfiguriertem Hausverbrauchssensor; keine künstliche Bilanzkorrektur.
-- Individual-Symbole um 10 % vergrößert auf Desktop und Mobilgeräten.
-- Bisheriger Live-Modus unverändert und standardmäßig aktiv, wenn `sync` nicht gesetzt ist.
-
+- **Basierend auf v1.0.2 ohne Smart Sync.** Keine Synchronisierung oder Glättung enthalten.
+- Neue Animationsart **Push**: eingehende Quellkometen nach HOME, anschließend gleichzeitige ausgehende Kometen zu Netz (Einspeisung) und Batterie (Ladung); Größen proportional zum Anteil in jeder Flussphase. Bei 100 % doppelte Standard-Kometgröße, bei 50/50 je Standardgröße.
+- Individual-Zusatzsensoren: fehlerhafte Unterdrückung unterhalb der Leistungsschwelle korrigiert, wenn `secondary_show_above_enabled: false`; automatische/manuelle Einheitenanzeige und Dezimaldarstellung verbessert.
+- Zwei frei konfigurierbare Messwertzeilen links oben (`display.top_left_1_*`, `display.top_left_2_*`) mit Name, Entität und optionaler Einheit; unabhängig von LIVE rechts oben.
+- Aktualisierte Anleitung und Offline-Demo; bewährte Autovisibilität und Hausbilanz aus v1.0.2 beibehalten.
 
 ## [1.0.2] – Vollständige automatische Zweigerkennung
 

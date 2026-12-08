@@ -24,7 +24,7 @@ Die README enthält zunächst einen funktionierenden Badge zu **Marketplace → 
 
 Für ältere HACS-Versionen kann auch die ältere Weiterleitung `hacs_repository` genutzt werden. Die Kategorie für Custom Dashboard-Cards lautet `plugin` (HACS-Oberfläche: Dashboard).
 
-## 4. Version 1.0.2 veröffentlichen
+## 4. Version 1.0.3 veröffentlichen
 
 1. Git-Tag `v1.0.3` auf dem aktuellen `main`-Stand erstellen und pushen. Im GitHub-Webinterface unter **Releases → Draft a new release → Choose a tag → Create new tag** möglich.
 2. Der Workflow `.github/workflows/release.yml` erstellt einen GitHub Release und hängt `emh-power-flow-card.js` als Download an.

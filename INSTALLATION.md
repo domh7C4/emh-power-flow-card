@@ -23,8 +23,15 @@ HACS → Benutzerdefinierte Repositories → GitHub-Repository-URL → **Dashboa
 ## Kontrolle
 
 ```javascript
-window.EMHPowerFlowVersion // '1.0.2'
+window.EMHPowerFlowVersion // '1.0.3'
 customElements.get('emh-power-flow-card') // registrierte Custom-Element-Klasse
 ```
 
 Bei doppelter Registrierung ausschließlich den aktuellen Ressourcenpfad verwenden. Für Veröffentlichung, Release und Installationsbadge siehe [PUBLISHING.md](PUBLISHING.md).
+
+## Änderungen in v1.0.3
+
+Das Update ist kompatibel mit bestehenden v1.0.2-YAML-Konfigurationen. **Smart Sync wurde nicht übernommen.**
+Push lässt sich im Editor unter **Animation → Animationsart → Push** aktivieren. Für die beiden zusätzlichen Messwertzeilen links oben den Bereich **Sichtbarkeit** öffnen und Namen, Entitäten und optionale Einheiten eintragen. Individual-Zusatzeinheiten gelten im Modus **Numerischer Sensorwert**.
+
+Die Resource-URL bei manueller Installation lautet `/local/emh-power-flow-card.js?v=1.0.3`. Bei HACS bleibt der Ressourcen-Dateiname `emh-power-flow-card.js` unverändert.

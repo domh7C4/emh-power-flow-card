@@ -11,18 +11,8 @@ appearance:
   transparent_background: true
   ring_width_percent: 50
 
-# Optional: EMH Smart Sync einschalten. Bei bestehenden Karten ist
-# Live-Modus ohne sync-Abschnitt weiterhin der Standard.
-sync:
-  mode: smart
-  window_ms: 5000
-  smoothing_ms: 2000
-  tolerance_w: 30
-  sensor_timeout_s: 15
-  include_individual: true
-
 animation:
-  style: dots
+  style: push
   speed: 1
   glow: 65
   max_drops: 3
@@ -45,6 +35,11 @@ display:
   energy_split: true
   fossil: true
   live: true
+  # Optional links oben: 2 Messwerte mit eigenen Namen
+  # top_left_1_name: Außentemperatur
+  # top_left_1_entity: sensor.beispiel_aussen
+  # top_left_2_name: Puffertemperatur
+  # top_left_2_entity: sensor.beispiel_puffer
   info_button: true
 
 # Nur Kachelnamen und Icons, keine Sensoren:

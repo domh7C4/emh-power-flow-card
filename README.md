@@ -16,11 +16,19 @@ Die folgenden Bilder wurden **direkt aus dem originalen JavaScript der EMH Power
 
 ### Desktop – sechs Individual-Kacheln
 
-![Echte EMH Power Flow Card im Browser, Desktop mit Individual 1 bis 6](assets/real-desktop-sync.png)
+![Echte EMH Power Flow Card im Browser, Desktop mit Individual 1 bis 6](assets/real-desktop.png)
 
 ### Mobil – sechs Individual-Kacheln
 
-![Echte EMH Power Flow Card im Browser, Mobil mit Individual 1 bis 6](assets/real-mobile-sync.png)
+![Echte EMH Power Flow Card im Browser, Mobil mit Individual 1 bis 6](assets/real-mobile.png)
+
+### Push – echte Card im Browser (simulierte Leistungswerte)
+
+![EMH Power Flow: Push-Modus mit PV 3.200 W, Netz-Einspeisung 600 W und Batterieladung 600 W](assets/real-push-demo-desktop.png)
+
+![EMH Power Flow: Push-Modus auf Mobilgeräten mit zwei Statuszeilen links oben](assets/real-push-demo-mobile.png)
+
+**Demobilanz:** PV 3.200 W → HOME 2.000 W, Netz-Einspeisung 600 W, Batterieladung 600 W. Die zwei ausgehenden Kometen werden gleichzeitig mit je **50 %** Anteil der ausgehenden Leistung dargestellt. Die Bilder zeigen eine Momentaufnahme der Animation; alle Werte sind fiktiv.
 
 <details>
 <summary>Mobil – drei Individual-Kacheln und automatische Anordnung</summary>
@@ -47,30 +55,7 @@ Die folgenden Bilder wurden **direkt aus dem originalen JavaScript der EMH Power
 | Individual 5 | 328 W | Wärmepumpe |
 | Individual 6 | 240 W | Server · Online |
 
-**[Interaktive Offline-Demo](demo.html):** `demo.html` gemeinsam mit `emh-power-flow-card.js` herunterladen bzw. aus dem Repository-ZIP entpacken und im Browser öffnen. Du kannst zwischen sechs, drei oder vier Individual-Kacheln, einzelnen Energiequellen und einer komplett leeren Konfiguration umschalten. Es ist kein Home-Assistant-Zugang erforderlich.
-
-## EMH Smart Sync – zeitlich passende Leistungswerte
-
-Unter **Allgemeines → EMH Smart Sync** (im grafischen Editor als eigener Einstellungsbereich) kann der Abgleich aktiviert werden. Es stehen **AUS (Live)**, **SYNC (Zeitabgleich)** und **SMART SYNC (Zeitabgleich mit Glättung)** zur Auswahl.
-
-```yaml
-sync:
-  mode: smart
-  window_ms: 5000
-  smoothing_ms: 2000
-  tolerance_w: 30
-  sensor_timeout_s: 15
-  include_individual: true
-```
-
-- **5 Sekunden Zeitfenster:** Zugeordnete Haupt-Leistungsentitäten werden nur gemeinsam übernommen, wenn ihre Messzeitpunkte höchstens fünf Sekunden auseinanderliegen. Nach einer einzelnen Änderung wartet die Card auf die übrigen Sensoren, maximal das konfigurierte Fenster; eine nicht mehr plausible Gruppe wird nicht künstlich passend gerechnet.
-- **2 Sekunden Glättung:** Im Modus `smart` werden nur Leistungswerte geglättet. Der Hausverbrauch und die Herkunftsanteile werden aus denselben synchronisierten Leistungswerten berechnet. SOC, Temperaturen und andere Zusatzwerte werden nicht geglättet.
-- **30 W Toleranz:** Nur wenn ein eigenständiger Sensor für `entities.home` vorhanden ist, vergleicht die Card diesen mit der aus PV, Netz und Batterie berechneten Hausleistung. Ohne unabhängigen Hauswert ist die physikalische Bilanzabweichung **nicht überprüfbar**. Es erfolgt keine automatische Korrektur der Messwerte.
-- **15 Sekunden Timeout:** Veraltete oder nicht verfügbare Messwerte werden nicht dauerhaft als aktuelle Leistungen weiterverwendet; die Hauptanzeige zeigt bei unvollständigem Datensatz keine erfundenen Werte. Langsam aktualisierende Sensoren benötigen ggf. einen höheren Timeout.
-- **Bis zu sechs Individual-Kacheln:** Ihre Hauptleistungen erhalten einen eigenen zeitlichen Abgleich mit Glättung. Ein veralteter Individual-Sensor zeigt keinen gültigen Hauptleistungswert mehr an, blockiert jedoch andere Verbraucher und die Hauptquellen **nicht**. Eine ausdrücklich aktivierte Individual-Abzugsberechnung benötigt weiterhin einen gültigen Wert dieser Kachel. Zusätzliche Temperatur-, SOC- und Zustandsentitäten bleiben ungeglättet.
-- **Abwärtskompatibilität:** `mode: off` ist der Standard, wenn `sync` fehlt. Bestehende Karten bleiben auf ihrer bisherigen Live-Aktualisierung.
-
-**Hinweis:** Smart Sync verbessert die zeitliche Konsistenz der Anzeige. Die Card verändert keine Home-Assistant-Sensorwerte und ersetzt keine physikalisch synchronisierte Messanlage. Die Statusprüfung wird bei neuen Home-Assistant-Zuständen durchgeführt.
+**[Interaktive Offline-Demo](demo.html):** `demo.html` gemeinsam mit `emh-power-flow-card.js` herunterladen bzw. aus dem Repository-ZIP entpacken und im Browser öffnen. Du kannst zwischen dem Push-Szenario, sechs, drei oder vier Individual-Kacheln, einzelnen Energiequellen und einer komplett leeren Konfiguration umschalten. Es ist kein Home-Assistant-Zugang erforderlich.
 
 ## Funktionen im Überblick
 
@@ -80,11 +65,9 @@ sync:
 - **Netzlastwarnung:** Der Netzring wechselt ab einer konfigurierbaren Lastschwelle auf eine frei einstellbare Warnfarbe.
 - **Batterieanzeige:** Ladezustand (SOC) neben dem Batteriesymbol, dynamische Symbolfüllung, optional SOC-abhängige Symbol-/Textfarbe. Die äußere Ringfarbe bleibt separat einstellbar.
 - **Auslastungsringe:** Ringwert und Höchstwert wahlweise fest oder über Entitäten, Auswahl zwischen Leistungs- und SOC-Ring für den Speicher sowie einstellbare Ringbreite.
-- **Smart Sync (optional):** Zeitlicher Abgleich der Hauptleistungswerte mit 5 Sekunden Synchronisierungsfenster, 2 Sekunden Glättung und 30 W Bilanz-Toleranz. Individual-Verbraucher werden getrennt synchronisiert und blockieren bei Ausfall nicht die Hauptbilanz. Statusanzeige `SYNC`, `WARTET`, `VERALTET` oder `ABWEICHUNG` (bei vorhandenem unabhängigen Hausverbrauchssensor). Ohne Sync-Konfiguration bleibt das bisherige Live-Verhalten aktiv.
-- **Individual-Symbole:** Um 10 % vergrößerte Icons auf Desktop und Mobilgeräten, ohne das Raster zu verändern.
-- **Animierter Energiefluss:** Lichtpunkte, Kometen, Impulse oder fließende Striche; Richtungsanzeige für Netz und Batterie. Geschwindigkeit unabhängig von der aktuellen Leistung.
+- **Animierter Energiefluss:** Lichtpunkte, Kometen, Impulse, fließende Striche oder **Push** mit energieanteiligen Kometen; Richtungsanzeige für Netz und Batterie. Geschwindigkeit unabhängig von der aktuellen Leistung.
 - **Bis zu sechs Individual-Kacheln:** Drei pro Reihe; mobil erscheinen 1–3 Kacheln in der unteren Rasterzeile, ab 4 Kacheln in zwei Zeilen; je Kachel Haupt-Entität, Bezeichnung, Symbol, Zusatzzeile, Einheit, Schwellwerte, Aktiv-Hervorhebung, Multiplikator, Erzeuger-Modus und Navigation.
-- **Status und Informationen:** LIVE-/Teilstatus und Hilfe-Button rechts oben. Unter der Grafik optionale Fußzeile mit Energieanteilen und dem fossilen Stromanteil.
+- **Status und Informationen:** Zwei unabhängige Messwertzeilen mit frei wählbarem Namen und Entität links oben; LIVE-/Teilstatus und Hilfe rechts oben. Unter der Grafik optionale Fußzeile mit Energieanteilen und dem fossilen Stromanteil.
 - **Grafischer Konfigurationseditor:** Entitätsauswahl, Auswahlfelder, native Farbwähler mit HEX-Eingabe und erweiterbare Bereiche für alle wesentlichen Optionen.
 - **Darstellung:** Automatische, helle oder dunkle Farbgebung; transparenter Kartenhintergrund; platzsparende Mobilansicht mit 30 px zusätzlichem oberen Abstand für die Energieflussgrafik; Animation mit optionalem Energiesparmodus.
 - **Navigation:** Lovelace-Pfade, Hash-Links (z. B. Popups) und externe HTTP(S)-Adressen.
@@ -160,7 +143,7 @@ nodes:
     ring_source: soc
     use_soc_colors: true
 animation:
-  style: dots
+  style: push
   speed: 1
   glow: 65
   max_drops: 3
@@ -173,6 +156,11 @@ display:
   fossil: true
   live: true
   info_button: true
+  # Optional: zwei eigene Entitätszeilen links oben
+  # top_left_1_name: Außentemperatur
+  # top_left_1_entity: sensor.beispiel_aussen
+  # top_left_2_name: Batterie-Temperatur
+  # top_left_2_entity: sensor.beispiel_bat_temp
 ```
 
 Die Haupt-Kacheln **PV, NETZ, BATTERIE und HOME** erscheinen automatisch, sobald passende Entitäten ausgewählt sind. Wenn ein Zweig keinerlei zugehörige Entität hat, werden Kachel, Verbindung und Animation ausgeblendet. Der HOME-Knoten erscheint, sobald mindestens eine Quelle oder ein direkter Haussensor konfiguriert ist. Für die Individual-Kacheln erfolgt die Zuordnung jeweils über **Haupt-Entität**. Alle nicht angegebenen Konfigurationsfelder verwenden die Standardwerte der Card.
@@ -372,7 +360,7 @@ individual:
 | `secondary_text` | Fester Zusatztext; auch Rückfalltext bei bestimmten Modi |
 | `secondary_entity` | Entität für Zusatzwert oder Zustand |
 | `secondary_label` | Beschriftung des Zusatzwerts |
-| `secondary_unit` | Optionale Einheit des Zusatzwerts, leer = Sensor-Einheit verwenden |
+| `secondary_unit` | Einheit im Modus `secondary_mode: entity`; leer = Sensor-Einheit automatisch verwenden, Eintrag = Einheitstext überschreiben (ohne Umrechnung) |
 | `secondary_decimals` | Dezimalstellen eines numerischen Zusatzwerts (0 bis 3) |
 | `secondary_show_above_enabled` | Zusatzzeile erst oberhalb des Leistungsschwellwerts anzeigen |
 | `secondary_threshold_w` | Leistungsschwelle in Watt; auch Basis für Aktiv-Hervorhebung |
@@ -384,6 +372,8 @@ individual:
 | `zero_tolerance_w` | Anzeigewerte kleiner als die Toleranz auf 0 W setzen |
 | `show` | Kachel ein-/ausblenden |
 
+**Korrigierte Einheitenanzeige:** Im Modus `secondary_mode: entity` wird der numerische Zusatzwert auch unterhalb der konfigurierten Leistungsschwelle samt Einheit angezeigt, **solange** `secondary_show_above_enabled` ausgeschaltet ist. Nur bei aktivierter Option kann die Zusatzzeile am Leistungsschwellwert unterdrückt werden. Dezimalstellen bleiben bei Nachkommawerten standardmäßig erhalten.
+
 Für `secondary_mode: state` besitzt die Card eine integrierte Zuordnung häufiger Zustände, z. B. `on` → „Ein“, `off` → „Aus“. Mit `secondary_state_map` kann über YAML eine eigene Zustandszuordnung hinterlegt werden; im grafischen Editor ist dafür kein eigenes Eingabefeld vorhanden.
 
 ## Animation und Mobil-Performance
@@ -392,7 +382,7 @@ Die Flusswege zwischen PV, Netz, Batterie und Haus werden animiert, wenn Leistun
 
 | Option | Funktion / übliche Werte |
 |---|---|
-| `animation.style` | `dots` (Lichtpunkte), `comet` (Kometen), `pulse` (Impulse), `dash` (fließende Striche) |
+| `animation.style` | `dots` (Lichtpunkte), `comet` (Kometen), `pulse` (Impulse), `dash` (fließende Striche), `push` (anteilige Kometen in zwei Phasen) |
 | `animation.speed` | Geschwindigkeit von 0 bis 3; **0 stoppt die Animation**; von der Leistung unabhängig |
 | `animation.glow` | Leuchtstärke (0–100) |
 | `animation.max_drops` | Maximale Anzahl bewegter Partikel (1–5) |
@@ -400,6 +390,25 @@ Die Flusswege zwischen PV, Netz, Batterie und Haus werden animiert, wenn Leistun
 | `animation.mobile_fps` | Maximale mobile Bildrate, z. B. 25 FPS |
 | `animation.mobile_max_particles` | Maximale Partikelzahl je Leitung auf Mobilgeräten |
 | `min_flow_w` | Energieflussanimation erst ab dieser Leistung in Watt |
+
+### Push – zweistufiger Energiefluss
+
+Die Animationsart `push` zeigt einen zusammenhängenden Energiefluss:
+
+1. **Quellen → HOME:** Erzeugung durch PV, Netzbezug und Batterieentladung laufen zum Hauskreis.
+2. **HOME → Abgänge:** Falls Netz-Einspeisung und/oder Batterieladung vorliegen, starten die ausgehenden Kometen **gleichzeitig** nach dem Eintreffen der eingehenden Kometen.
+
+Die Kometskalierung je Phase beträgt `2 × (Leistung der Route / Summe der Leistungen dieser Phase)`. Bei **100 %** ist der Komet **doppelt so groß** wie ein regulärer Komet; bei **50 % / 50 %** sind beide Abgangskometen jeweils normal groß. Ein minimaler Größenfaktor von 0,2 verhindert das völlige Verschwinden sehr kleiner Anteile. Die Stromrichtung von NETZ und BATTERIE hängt von Bezug/Einspeisung bzw. Entladen/Laden ab. Eingehende und ausgehende Leistungen werden **jeweils getrennt** normiert. Das stellt die reale Quellenherkunft nicht exakt fest und ist kein Energiespeicher- oder Verbrauchssteuerungsmodus.
+
+```yaml
+animation:
+  style: push
+  speed: 1
+  glow: 65
+  mobile_power_save: true
+```
+
+**Hinweis:** Push ist eine visualisierte Näherung der Leistungsrichtung. Es gibt keine Smart-Sync-Logik, keine zusätzlichen Messwerte und keine Veränderung der Hausverbrauchsberechnung. Andere Animationsarten behalten ihr bisheriges Verhalten.
 
 Der Energiesparmodus begrenzt Mobil-Bildrate und Partikelzahl, reduziert aufwendige Effekte und stoppt die Animation in nicht sichtbaren Ansichten. Die Geschwindigkeit auf einem einzelnen Pfad bleibt unabhängig vom Leistungswert. Bei Problemen mit einer schwachen Companion-App-Konfiguration können etwa `mobile_fps: 20` und `mobile_max_particles: 1` sinnvoll sein.
 
@@ -412,6 +421,10 @@ Der Energiesparmodus begrenzt Mobil-Bildrate und Partikelzahl, reduziert aufwend
 | `appearance.ring_width_percent` | Relative Dicke der Außenringe; Standard 50 % |
 | `display.footer` | Optionale Fußzeile unter der Energieflussgrafik anzeigen |
 | `display.energy_split` | Anteile von PV, Netz und Speicher in der Fußzeile anzeigen |
+| `display.top_left_1_name` | Eigener Name für Messwertzeile 1 links oben |
+| `display.top_left_1_entity` | Frei wählbare Entität für Zeile 1; ohne Auswahl ausgeblendet |
+| `display.top_left_1_unit` | Optionale Anzeigeeinheit für Zeile 1, leer = Einheit der Entität |
+| `display.top_left_2_name` / `display.top_left_2_entity` / `display.top_left_2_unit` | Entsprechende Einstellungen für Zeile 2 |
 | `display.live` | LIVE-/Teilweise-Status rechts oben anzeigen |
 | `display.fossil` | Fossilen Stromanteil in der Fußzeile anzeigen, sofern ein Sensor vorhanden ist |
 | `display.info_button` | Hilfe-Button `?` anzeigen |
@@ -419,7 +432,21 @@ Der Energiesparmodus begrenzt Mobil-Bildrate und Partikelzahl, reduziert aufwend
 | `info.description` | Eigener mehrzeiliger Hilfetext |
 | `info.show_default_guide` | Standarderklärung der Symbole, Ringe und Farben ein-/ausblenden |
 
-Die Card besitzt keinen Titelbereich. Der LIVE-/Teilweise-Status und die Hilfe-Schaltfläche stehen rechts oben. Die konfigurierbare Fußzeile befindet sich unterhalb der Grafik und zeigt Energieanteile sowie optional den fossilen Stromanteil.
+Die Card besitzt keinen Titelbereich. Zwei frei konfigurierbare Werte erscheinen links oben, unabhängig von LIVE rechts oben. Beispiele:
+
+```yaml
+display:
+  top_left_1_name: Außentemperatur
+  top_left_1_entity: sensor.beispiel_aussentemperatur
+  top_left_2_name: Heizleistung
+  top_left_2_entity: sensor.beispiel_heizleistung
+  top_left_2_unit: W
+  live: true
+```
+
+Dies sind **Platzhalter-Entitäten**; die Sensorwerte werden unverändert mit ihrer ursprünglichen Einheit angezeigt, sofern die Einheit nicht überschrieben wird. **Eine Einheitenüberschreibung ersetzt nur den Text und führt keine physikalische Umrechnung durch.** Die konfigurierbare Fußzeile befindet sich unterhalb der Grafik und zeigt Energieanteile sowie optional den fossilen Stromanteil.
+
+Der LIVE-/Teilweise-Status und die Hilfe-Schaltfläche stehen rechts oben. Die konfigurierbare Fußzeile befindet sich unterhalb der Grafik und zeigt Energieanteile sowie optional den fossilen Stromanteil.
 
 ### Navigation
 
