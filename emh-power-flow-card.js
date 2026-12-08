@@ -170,7 +170,7 @@
   }
   const STYLE=`
     :host{display:block;contain:content}
-    *{box-sizing:border-box}ha-card{position:relative;color:var(--emh-text);overflow:hidden;background:var(--emh-bg)!important;border:1px solid var(--emh-border);border-radius:var(--ha-card-border-radius,16px)!important;box-shadow:none!important;padding:0}
+    *{box-sizing:border-box}ha-card{display:block;position:relative;color:var(--emh-text);overflow:hidden;background:var(--emh-bg)!important;border:1px solid var(--emh-border);border-radius:var(--ha-card-border-radius,16px)!important;box-shadow:none!important;padding:0}
     ha-card[data-theme="dark"]{--emh-transparent-base:var(--card-background-color,#293139);--emh-bg:color-mix(in srgb,var(--primary-background-color,#071724) 72%,#071724);--emh-panel:color-mix(in srgb,var(--card-background-color,#293139) 78%,#2d3237);--emh-surface:color-mix(in srgb,var(--card-background-color,#212a32) 72%,#303338);--emh-text:var(--primary-text-color,#f0f7fb);--emh-muted:var(--secondary-text-color,#a8b6c0);--emh-border:var(--divider-color,#2b4b60);--emh-track:#516878;--emh-ring-track:#455663;--emh-secondary-bg:#343d46;--emh-secondary-shadow:rgba(0,0,0,.27);--emh-glow:rgba(19,139,191,.11)}
     ha-card[data-theme="light"]{--emh-transparent-base:var(--card-background-color,#fff);--emh-bg:color-mix(in srgb,var(--primary-background-color,#f5f9fc) 75%,#f5f9fc);--emh-panel:var(--card-background-color,#fff);--emh-surface:var(--card-background-color,#fff);--emh-text:var(--primary-text-color,#213849);--emh-muted:var(--secondary-text-color,#667c8b);--emh-border:var(--divider-color,#cadde7);--emh-track:#bed0d9;--emh-ring-track:#e4ebef;--emh-secondary-bg:#eef3f7;--emh-secondary-shadow:rgba(36,65,90,.13);--emh-glow:rgba(79,173,212,.09)}
     /* Transparenter Kartenhintergrund wie im EMH-Theme; gilt für hell und dunkel. */
@@ -221,6 +221,47 @@
     @media(max-width:370px){.mobile .core-value{font-size:18px}.device-value{font-size:16px}}
     @media(max-width:750px){ha-card[data-mobile-save="true"] .energy-diagram.mobile .atom-glow{display:none}ha-card[data-mobile-save="true"] .energy-diagram.mobile .flow-atom{filter:none!important}ha-card[data-mobile-save="true"] .energy-diagram.mobile .home-ring-segment,ha-card[data-mobile-save="true"] .energy-diagram.mobile .progress-ring{filter:none!important}}
     @media(prefers-reduced-motion:reduce){.progress-ring,.home-ring-segment,.line-active{transition:none}}
+    /* Statusanzeigen: links und LIVE nutzen jetzt die gleiche echte Badge-Komponente.
+       HA-Theme/card-mod soll keine kleinen, eng gedrängten Textlabel erzeugen. */
+    .status, .top-left-status > .top-left-line{
+      display:inline-flex;align-items:center;justify-content:flex-start;
+      box-sizing:border-box;min-height:34px;padding:7px 12px;
+      border:1px solid var(--emh-border);border-radius:999px;
+      background:color-mix(in srgb,var(--emh-panel) 30%,transparent);
+      font-family:var(--primary-font-family,Roboto,Arial,sans-serif);
+      font-size:11px;font-weight:400;line-height:18px;
+      text-align:left;white-space:nowrap;letter-spacing:normal;
+    }
+    .top-left-status{gap:6px;width:min(360px,42vw);max-width:min(360px,42vw)}
+    .top-left-status > .top-left-line{
+      width:max-content;max-width:100%;gap:8px;overflow:hidden;
+      color:var(--emh-muted);
+    }
+    .top-left-status > .top-left-line > i{
+      width:7px;height:7px;flex:0 0 7px;
+      background:#26bfea;box-shadow:0 0 7px rgba(38,191,234,.5);
+    }
+    .top-left-status .top-left-name{
+      min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;
+      font-size:inherit;font-weight:400;line-height:inherit;
+    }
+    .top-left-status .top-left-value{
+      flex:0 0 auto;color:var(--emh-text);
+      font-size:inherit;font-weight:800;line-height:inherit;
+      font-variant-numeric:tabular-nums;
+    }
+    @media(max-width:750px){
+      .status, .top-left-status > .top-left-line{
+        min-height:30px;padding:5px 9px;font-size:10px;line-height:18px;
+      }
+      .top-left-status{width:calc(50vw - 54px);max-width:calc(50vw - 54px);gap:4px}
+      .top-left-status > .top-left-line{gap:5px}
+      .top-left-status > .top-left-line > i{width:6px;height:6px;flex-basis:6px}
+    }
+    @media(max-width:345px){
+      .top-left-status{width:calc(50vw - 48px);max-width:calc(50vw - 48px)}
+      .top-left-status > .top-left-line{padding:5px 6px;gap:4px}
+    }
   `;
   function individualCard(item) {
     const fallback='mdi:power-plug';
@@ -306,7 +347,7 @@
       this._tileResizeObserver=null;
       const theme=cfg.theme||'auto';
       this.shadowRoot.innerHTML=`<style>${STYLE}</style><ha-card data-theme="${theme==='light'?'light':'dark'}" data-transparent="${cfg.appearance?.transparent_background!==false}">
-        ${[1,2,3,4].some(i=>hasEntity(dis[`top_left_${i}_entity`]))?`<div class="top-left-status" aria-label="Individuelle Messwerte">${[1,2,3,4].filter(i=>hasEntity(dis[`top_left_${i}_entity`])).map(i=>`<div class="top-left-line" data-top-left="${i}" title=""><span class="top-left-name" data-top-left-name="${i}"></span><strong class="top-left-value" data-top-left-value="${i}">–</strong></div>`).join('')}</div>`:''}
+        ${[1,2,3,4].some(i=>hasEntity(dis[`top_left_${i}_entity`]))?`<div class="top-left-status" aria-label="Individuelle Messwerte">${[1,2,3,4].filter(i=>hasEntity(dis[`top_left_${i}_entity`])).map(i=>`<div class="status top-left-line" data-top-left="${i}" title=""><i aria-hidden="true"></i><span class="top-left-name" data-top-left-name="${i}"></span><strong class="top-left-value" data-top-left-value="${i}">–</strong></div>`).join('')}</div>`:''}
         ${(dis.live!==false||dis.info_button!==false)?`<div class="head-actions floating">${dis.live===false?'':`<div class="status"><i></i><span data-status>LIVE</span></div>`}${dis.info_button===false?'':`<button type="button" class="help-button" data-help-toggle aria-label="Informationen zur EMH Power Flow Card" aria-controls="emh-help-panel" aria-expanded="false">?</button>`}</div>`:''}
         ${dis.info_button===false?'':`<section class="help-panel" id="emh-help-panel" role="dialog" aria-label="Hilfe zur EMH Power Flow Card" hidden><div class="help-title"><span>${esc(cfg.info?.title||'EMH Energiefluss – Erklärung')}</span><button class="help-close" type="button" data-help-close aria-label="Hilfe schließen">×</button></div><p class="help-description">${esc(cfg.info?.description||'Diese Karte zeigt die aktuellen Leistungsflüsse zwischen Photovoltaik, Netz, Batteriespeicher und Haus.')}</p>${cfg.info?.show_default_guide===false?'':`<ul><li><strong>PV (Gelb):</strong> Leistungserzeugung; der Füllring bezieht sich auf das eingestellte 100-%-Maximum.</li><li><strong>Netz (Blau):</strong> Bezug oder Einspeisung; der Ring wird an der konfigurierten Warnschwelle rot.</li><li><strong>Batterie (konfigurierte Ringfarbe):</strong> SOC-Ring oder richtungsabhängiger Leistungsring (Laden / Entladen).</li><li><strong>Haus:</strong> PV + Netzbezug + Batterieentladung − Netzeinspeisung − Batterieladung − ausgewählte Individual-Verbraucher. Gelb/Blau/Grün sind geschätzte Herkunftsanteile.</li><li><strong>Animation:</strong> Lichtpunkte, Kometen, Impulse, Striche oder Push-Kometen laufen mit eingestellter Geschwindigkeit und stoppen unter der Nulltoleranz.</li><li><strong>Individual:</strong> Bis zu sechs Verbraucher/Erzeuger in drei Spalten mit frei wählbarer Zusatzzeile.</li></ul><p>Die Hausring-Anteile sind ohne direkte Herkunftsmessung eine Näherung. Nulltoleranzwerte betreffen nur die Anzeige; die Hausbilanz verwendet Rohmessungen. Individual-Abzüge nicht doppelt zählen. Die Netz-Warnung begrenzt keine Leistung.</p>`}</section>`}
         ${this._active.home?`<div class="diagram-wrap">${svgMarkup('desktop',this._nodes,this._active)}${svgMarkup('mobile',this._nodes,this._active)}</div>`:''}

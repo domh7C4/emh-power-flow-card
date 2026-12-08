@@ -58,10 +58,14 @@ Die folgenden Bilder wurden **direkt aus dem originalen JavaScript der EMH Power
 **[Interaktive Offline-Demo](demo.html):** `demo.html` gemeinsam mit `emh-power-flow-card.js` herunterladen bzw. aus dem Repository-ZIP entpacken und im Browser öffnen. Du kannst zwischen dem Push-Szenario, sechs, drei oder vier Individual-Kacheln, einzelnen Energiequellen und einer komplett leeren Konfiguration umschalten. Es ist kein Home-Assistant-Zugang erforderlich.
 
 ### Vier Statuszeilen links oben (Live-Ansicht)
+**Hinweis zur Darstellung:** Die vier Infozeilen links oben verwenden dieselbe Badge-Komponente, Schriftgröße, Mindesthöhe und abgerundete Kontur wie die LIVE-Anzeige rechts oben. Ein blauer Statuspunkt trennt die Werte optisch. Die Bezeichnung ist normal, der Wert ist fett. Bei sehr schmalen Mobilansichten wird die Beschriftung gekürzt, nicht der Messwert.
+
 
 Die frei wählbaren Home-Assistant-Entitäten werden links oben als kompakte Status-Pills angezeigt. Der jeweilige **Wert wird fett** dargestellt und verwendet dieselbe Schriftgröße wie **LIVE**. Alle vier Zeilen können einzeln konfiguriert werden.
 
-![Vier Info-Zeilen mit echten Card-Screenshots – Mobil](assets/mobile-four-status.png)
+![Vier Info-Zeilen – Mobil](assets/mobile-four-status.png)
+
+![Vier Info-Zeilen – Desktop](assets/desktop-four-status.png)
 
 ## Funktionen im Überblick
 

@@ -44,3 +44,13 @@ Die ergänzten Testfälle im Testbericht unten prüfen beide Zusatzzeilen-Modi u
 - Editor: Konfiguration von Zeile 4 einschließlich manuell gesetzter Einheit wird per `config-changed` gespeichert und nach erneutem `setConfig` wiederhergestellt.
 - Beide Desktop-/Mobil-Screenshots wurden mit dem echten Card-JavaScript und simulierten HA-Sensoren erstellt.
 - Kein Smart-Sync-Code enthalten.
+
+## Korrektur – Info-Badges, Desktop und Mobil
+
+- Container der Infozeilen besitzt eine **explizite Breite**. Frühere `width:max-content`/`max-width:100%`-Abhängigkeit konnte auf Desktop bis auf 0 px zusammenfallen.
+- Dieselbe Badgehöhe und Schriftgröße wie LIVE im tatsächlichen Chromium-Layout: **Desktop 34 px/11 px**, **Mobil 30 px/10 px**.
+- Die vier Werte bleiben sichtbar, auch bei schmalen Viewports (320/390 px) und breiten Ansichten (1073/1100 px).
+- Separates Label normal, Entitätswert fett (800), kleiner blauer Messwertpunkt.
+- Browser-Registrierung `emh-power-flow-card` und Version `1.0.3` geprüft.
+- Für Desktop-Fallback ist `ha-card` als Blockelement definiert.
+- Tatsächliche Home-Assistant-/Companion-App-Ansicht nicht direkt getestet.
