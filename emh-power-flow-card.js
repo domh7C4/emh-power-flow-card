@@ -187,7 +187,7 @@
     .circle-shadow{fill:var(--emh-panel);filter:drop-shadow(0 6px 13px rgba(0,0,0,.18))}.circle-panel{fill:var(--emh-panel)}.ring-track{fill:none;stroke:var(--emh-ring-track);stroke-width:var(--emh-ring-track-width,2.8)}.progress-ring{fill:none;stroke:var(--node-color);stroke-width:var(--emh-ring-progress-width,3.15);stroke-linecap:butt;stroke-dashoffset:0;transition:stroke-dasharray .55s ease,stroke .35s ease}.home-ring-segment{fill:none;stroke-width:var(--emh-ring-home-width,3.5);stroke-linecap:butt;transition:stroke .35s ease}
     .progress-ring{filter:drop-shadow(0 0 2.5px var(--node-color))}.home-ring-segment{stroke-linecap:butt;stroke-width:var(--emh-ring-home-width,3.5);filter:drop-shadow(0 0 2px currentColor)}.home-ring-segment[data-home-segment="pv"]{stroke:${T.pv};filter:drop-shadow(0 0 2px ${T.pv})}.home-ring-segment[data-home-segment="grid"]{stroke:${T.grid};filter:drop-shadow(0 0 2px ${T.grid})}.home-ring-segment[data-home-segment="battery"]{stroke:${T.battery};filter:drop-shadow(0 0 2px ${T.battery})}
     .core-node{cursor:pointer;outline:none}.core-node:hover .circle-panel,.core-node:focus-visible .circle-panel{stroke:var(--node-color);stroke-width:2}.core-icon{color:var(--node-color)}.core-icon ha-icon{--mdc-icon-size:28px;color:var(--node-color)}.core-label{fill:var(--node-color);font-weight:750;font-size:18px}.battery-heading .battery-soc-label{fill:var(--battery-soc-color);font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}.battery-heading .battery-icon{color:var(--battery-soc-color)}.battery-heading .battery-icon ha-icon{color:var(--battery-soc-color)}.core-value{fill:var(--emh-text);font-weight:780;font-variant-numeric:tabular-nums;font-size:23px}.core-sub{fill:var(--emh-muted);font-size:12.5px}.core-house .core-value{font-size:28px}.core-house .core-sub{font-size:13.5px}
-    .individuals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 18px 11px}.device{position:relative;cursor:pointer;min-width:0;padding:9px 7px 8px;border-radius:12px;text-align:center;background:var(--emh-surface);border:1px solid var(--emh-border);box-shadow:0 5px 13px rgba(0,0,0,.06);transition:transform .2s,border-color .2s}.device:hover,.device:focus-visible{transform:translateY(-2px);border-color:#59bddb;outline:none}.device-icon{display:flex;justify-content:center;color:var(--emh-muted);height:20px}.device-icon svg{height:20px;width:20px}.device-icon ha-icon{--mdc-icon-size:20px}.device-name{font-size:10px;color:var(--emh-muted);font-weight:620;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.device-value{font-size:19px;font-weight:790;color:var(--emh-text);margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}.device-secondary{font-size:9px;color:var(--emh-muted);min-height:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:100%}.device-secondary[data-secondary-kind="entity"],.device-secondary[data-secondary-kind="state"]{background:var(--emh-secondary-bg);box-shadow:0 2px 5px var(--emh-secondary-shadow);border-radius:6px;padding:2px 6px;color:var(--emh-text)}
+    .individuals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 18px 11px}.device{position:relative;cursor:pointer;min-width:0;padding:9px 7px 8px;border-radius:12px;text-align:center;background:var(--emh-surface);border:1px solid var(--emh-border);box-shadow:0 5px 13px rgba(0,0,0,.06);transition:transform .2s,border-color .2s}.device:hover,.device:focus-visible{transform:translateY(-2px);border-color:#59bddb;outline:none}.device-icon{display:flex;justify-content:center;color:var(--emh-muted);height:20px}.device-icon svg{height:20px;width:20px}.device-icon ha-icon{--mdc-icon-size:20px}.device-name{font-size:10px;color:var(--emh-muted);font-weight:620;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.device-value{font-size:19px;font-weight:790;color:var(--emh-text);margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}.device-secondary{font-size:9px;color:var(--emh-muted);min-height:12px;margin-top:3px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35;display:inline-block;max-width:100%}.device-secondary[data-secondary-kind="entity"],.device-secondary[data-secondary-kind="state"]{background:var(--emh-secondary-bg);box-shadow:0 2px 5px var(--emh-secondary-shadow);border-radius:6px;padding:2px 6px;color:var(--emh-text)}
     .device[data-active="true"]{
       border-color:var(--device-active-color,#50d584);
       box-shadow:0 0 0 1px color-mix(in srgb,var(--device-active-color,#50d584) 36%,transparent),0 0 16px color-mix(in srgb,var(--device-active-color,#50d584) 48%,transparent),0 6px 15px rgba(0,0,0,.12);
@@ -452,27 +452,38 @@
       if(item.secondary_show_above_enabled===true && (!Number.isFinite(powerW)||powerW<threshold))return '';
       if(mode==='text')return str(item.secondary_text||item.subtitle||'Verbrauch aktuell');
       const entity=item.secondary_entity||item.secondary_state_entity;
+      // Eine manuelle Zusatzwert-Einheit gilt in BEIDEN Modi (Zustand und Sensorwert).
+      // Zuvor ignorierte "Entitätszustand" das Feld secondary_unit vollständig.
+      const ref=typeof entity==='string'?{entity}:entity;
+      const haUnit=str(this._hass?.states?.[ref?.entity]?.attributes?.unit_of_measurement).trim();
+      const requestedUnit=str(item.secondary_unit).trim();
+      const explicitUnit=requestedUnit.toLowerCase()==='auto'?'':requestedUnit;
+      const unit=explicitUnit||haUnit;
+      const formatNumeric=(value)=>{
+        const suggestedDecimals=Number.isInteger(value)?0:Math.min(2,(String(value).split('.')[1]||'').length);
+        const decimals=clamp(n(item.secondary_decimals,Math.max(unit==='°C'||unit==='°F'?1:0,suggestedDecimals)),0,3);
+        return `${fmt(value,decimals)}${unit?' '+unit:''}`;
+      };
       if(mode==='state'){
-        const value=this._readState(entity);if(value===null)return '–';
+        const state=this._readState(entity);if(state===null)return '–';
+        const numeric=Number(state.trim().replace(',','.'));
+        if(state.trim()!==''&&Number.isFinite(numeric)){
+          return [str(item.secondary_label),formatNumeric(numeric)].filter(Boolean).join(' · ');
+        }
+        // Textzustände (on/off/charging/...) behalten ihre Zustandszuordnung;
+        // nur numerische Zustände erhalten eine Einheit.
         const map={on:'Ein',off:'Aus',true:'Ein',false:'Aus',charging:'Lädt',idle:'Bereit',unavailable:'–'};
         const userMap={};str(item.secondary_state_map).split(';').forEach(pair=>{const p=pair.indexOf('=');if(p>0)userMap[pair.slice(0,p).trim()]=pair.slice(p+1).trim();});
-        const mapped=userMap[value]??map[value.toLowerCase()]??value;
+        const mapped=userMap[state]??map[state.toLowerCase()]??state;
         return [str(item.secondary_label),mapped].filter(Boolean).join(' · ');
       }
       if(mode==='entity'){
         const val=this._read(entity);if(val===null)return '–';
-        const ref=typeof entity==='string'?{entity}:entity;
-        const haUnit=str(this._hass?.states?.[ref?.entity]?.attributes?.unit_of_measurement);
-        const requestedUnit=str(item.secondary_unit).trim();
-        const explicitUnit=requestedUnit.toLowerCase()==='auto'?'':requestedUnit;
-        const unit=explicitUnit||haUnit;
-        const suggestedDecimals=Number.isInteger(val)?0:Math.min(2,(String(val).split('.')[1]||'').length);
-        const decimals=clamp(n(item.secondary_decimals,Math.max(unit==='°C'||unit==='°F'?1:0,suggestedDecimals)),0,3);
         let value;
         if(!explicitUnit&&['W','kW','MW'].includes(haUnit)&&ref?.attribute===undefined){
           const watts=this._readPower(entity);
           value=power(watts);
-        } else value=`${fmt(val,decimals)}${unit?' '+unit:''}`;
+        } else value=formatNumeric(val);
         return [str(item.secondary_label),value].filter(Boolean).join(' · ');
       }
       return '';
@@ -923,10 +934,10 @@
           ${this._field('Haupt-Entität',`individual.${index}.entity`,item.entity,{entity:true,wide:true})}
           ${this._field('Einheit der Haupt-Entität überschreiben',`individual.${index}.entity_unit`,item.entity_unit||'auto',{wide:true,options:[['auto','Automatisch (Home Assistant)'],['W','W'],['kW','kW'],['MW','MW']]})}
           ${this._field('Symbol',`individual.${index}.icon`,item.icon)}${this._field('Popup-Hash / Link',`individual.${index}.popup`,item.popup)}
-          ${this._field('Zusatzzeile-Modus',`individual.${index}.secondary_mode`,item.secondary_mode||(item.secondary_entity?'entity':'text'),{options:[['text','Fester Text'],['state','Entitätszustand'],['entity','Numerischer Sensorwert']]})}
+          ${this._field('Zusatzzeile-Modus',`individual.${index}.secondary_mode`,item.secondary_mode||(item.secondary_entity?'entity':'text'),{options:[['text','Fester Text'],['state','Entitätszustand (Zahlen mit Einheit)'],['entity','Numerischer Sensorwert (mit Einheit)']]})}
           ${this._field('Text',`individual.${index}.secondary_text`,item.secondary_text,{wide:true})}
           ${this._field('Zusatz-Entität / Zustand',`individual.${index}.secondary_entity`,item.secondary_entity,{entity:true,wide:true})}
-          ${this._field('Beschriftung',`individual.${index}.secondary_label`,item.secondary_label)}${this._field('Zusatzwert-Einheit (leer = automatisch)',`individual.${index}.secondary_unit`,item.secondary_unit)}
+          ${this._field('Beschriftung',`individual.${index}.secondary_label`,item.secondary_label)}${this._field('Einheit der Zusatzzeile (leer = Sensor-Einheit)',`individual.${index}.secondary_unit`,item.secondary_unit)}
           ${this._field('Zusatzzeile erst ab Leistung (W) einschalten',`individual.${index}.secondary_show_above_enabled`,item.secondary_show_above_enabled===true,{check:true})}
           ${this._field('Leistungsschwelle (W)',`individual.${index}.secondary_threshold_w`,item.secondary_threshold_w??500,{number:true})}
           ${this._field('Aktiv-Schatten bei Überschreiten aktivieren',`individual.${index}.highlight_active_enabled`,item.highlight_active_enabled===true,{check:true})}
